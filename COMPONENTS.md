@@ -15,7 +15,10 @@ custom property whose hardcoded fallback then won in every theme.)
    that doesn't exist, define it in `src/styles/consumer-overrides.css` mapped to a
    `--warm-*`/`--callout-*` token (with dark-mode brightening for accent *text*).
    **Enforced:** `npm run lint:components` (chained into `npm run validate` →
-   prebuild) fails the build on any `var(--undefined, <color>)`.
+   prebuild) fails the build on any `var(--undefined, <color>)` in
+   `src/components` or `src/pages`. A page gets the tokens of
+   `consumer-overrides.css` only if it imports that file, and the lint checks
+   that too.
 
 2. **Categorical props are closed enums, fail-loud.** A prop with a fixed set of
    values must `throw` at build on an out-of-range value (see `Aside.astro`, modeled

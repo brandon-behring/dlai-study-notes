@@ -1,6 +1,9 @@
 /* consumer-overrides.css — DLAI corpus global overrides on top of the scaffold.
  *
- * Imported once per content page (chapter + apparatus routes). Three jobs:
+ * Imported once per page that needs it: the chapter and apparatus routes, and
+ * the two index pages (/ and /<book>/), which use the consumer tokens defined
+ * below. A page that does not import this file does not get those tokens;
+ * `npm run lint:components` checks that. Three jobs:
  *   1. Load KaTeX's stylesheet (the scaffold gates it on the academic profile;
  *      course-notes never loads it, so math double-renders — native MathML PLUS
  *      unstyled .katex-html. katex.css hides .katex-mathml and styles the HTML).
@@ -59,6 +62,26 @@
     --color-problem: color-mix(in srgb, var(--warm-crimson) 62%, white);
     --color-solution: color-mix(in srgb, var(--warm-green) 62%, white);
     --color-vignette: color-mix(in srgb, color-mix(in srgb, var(--warm-blue) 55%, var(--warm-green)) 62%, white);
+  }
+}
+
+/* ── Page-level status tokens (index pages) ───────────────────────────────────
+ * --color-warning: text of the "course not verified in over a year" marker.
+ *   Mapped to --warm-rose, the scaffold's attention colour. Raw --warm-rose is
+ *   3.8:1 on the light page, below WCAG AA for text, so it is darkened in light
+ *   (80% with black → 5.5:1) and brightened in dark (70% with white → 7.1:1).
+ * --color-soft-bg: quiet panel background. --color-bg-subtle already flips with
+ *   the theme, so it needs no dark override. */
+:root {
+  --color-warning: color-mix(in srgb, var(--warm-rose) 80%, black);
+  --color-soft-bg: var(--color-bg-subtle);
+}
+:root[data-theme='dark'] {
+  --color-warning: color-mix(in srgb, var(--warm-rose) 70%, white);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --color-warning: color-mix(in srgb, var(--warm-rose) 70%, white);
   }
 }
 

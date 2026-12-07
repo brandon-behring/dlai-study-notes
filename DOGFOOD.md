@@ -1,9 +1,12 @@
 # Dogfooding log — book-scaffold-astro
 
 Friction found building this corpus on `@brandon_m_behring/book-scaffold-astro`.
-File issues against `brandon-behring/book-scaffold-astro` with label
-`consumer:dlai-study-notes` (+ `tracked`); PR the high-value ones. Pin the version
-(`npm view @brandon_m_behring/book-scaffold-astro version` → 4.25.0).
+File issues against `brandon-behring/book-scaffold-astro` with label `tracked` (that repo
+has no `consumer:dlai-study-notes` label; name this repo in the issue); PR the high-value
+ones. State the installed version when filing
+(`npm ls @brandon_m_behring/book-scaffold-astro` → 4.26.0 on 2026-12-07; `package.json`
+holds the range at `~4.26.0`, because 4.30.0 and 4.31.0 each fail `validate` on this corpus
+with 10 errors, book-scaffold-astro#230).
 
 Convention per recipe 12: Problem / Evidence / Suggested fix / Acceptance criteria.
 
@@ -193,6 +196,22 @@ Additive to course-notes — ship as a scaffold minor:
   `/chapters/<book>/<slug>/`. Either let corpus mode keep root-level
   `/<book>/<slug>/` chapter routes (so this corpus can adopt it with no URL change),
   or make per-book print usable without corpus mode.
+
+### v5 points the sidebar's index link at `/chapters/<book>/` (found 2026-12-07)
+- **Problem:** from v5.0.0 on, `NavContent.astro` links the sidebar's index entry to
+  `/chapters/<book>/` whenever a book is current, with or without corpus mode. This
+  corpus does not use corpus mode and serves each book's index at `/<book>/`, so on v5
+  the link is dead on every book page.
+- **Evidence:** dry run on a tarball of scaffold `main` (5.2.1, unpublished): `validate`
+  and `build` pass and the sitemap is identical to production, but 35 of 37 built pages
+  carry the dead link and `npx playwright test` goes from 184 passed / 6 skipped /
+  0 failed to 94 / 6 / 90. A three-line patch to the installed component restores
+  184 / 6 / 0.
+- **Consequence:** the upgrade to v5 waits for this fix as well as for the #230 fix.
+- **Related, on 4.26.0 today:** `/search/` and `/references/` belong to no book, so
+  their index link falls back to `/chapters/`, which returns 404 on the live site.
+  `tests/pages.ts` does not list those two pages (#8).
+- **Filed:** book-scaffold-astro#238.
 
 ## Worked fine (no action)
 - `courseNotesChapterSchema.extend({ book })` — clean consumer extension.

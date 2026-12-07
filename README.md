@@ -34,7 +34,7 @@ Per DLAI moderator guidance ([source](https://community.deeplearning.ai/t/can-i-
 
 Email <brandon.m.behring@gmail.com> — content removed within 48 hours of request from DeepLearning.AI, the instructor, or anyone else with a substantive concern.
 
-For typos, errors, broken citations, or suggestions: open an **Issue** (templates in `.github/ISSUE_TEMPLATE/`). **Pull requests are disabled** — substantive technical changes belong upstream at [`book-scaffold-astro`](https://github.com/brandon-behring/book-scaffold-astro).
+For typos, errors, broken citations, or suggestions: open an **Issue** (templates in `.github/ISSUE_TEMPLATE/`). **Pull requests from outside are not accepted** (see [`CONTRIBUTING.md`](CONTRIBUTING.md)) — substantive technical changes belong upstream at [`book-scaffold-astro`](https://github.com/brandon-behring/book-scaffold-astro).
 
 ## Tech stack
 

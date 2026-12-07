@@ -8,11 +8,6 @@ contribution model is intentionally narrow:
 - **Issues** for content corrections, typos, broken citations, factual
   errors, unclear sections, or suggestions for clarification. Use the
   issue templates in `.github/ISSUE_TEMPLATE/`.
-- **Discussions** for:
-  - Q&A about the content
-  - General conversation among readers also taking the courses
-  - Show-and-tell of related study aids you've made
-  - Suggesting future courses to add to the corpus
 - **Wiki** contributions for reader-contributed study aids (cheat sheets,
   comparison tables, etc.) that complement but don't replace the core
   chapter content.
@@ -23,9 +18,10 @@ contribution model is intentionally narrow:
 
 ## ✗ Not accepted
 
-- **Pull requests** are disabled. This corpus uses a scaffold-as-platform
-  architecture: substantive technical changes (new components, styling,
-  layout, build tooling) belong upstream at
+- **Pull requests from outside contributors** are not accepted. (The
+  repository does not block opening one, but it will not be merged.) This
+  corpus uses a scaffold-as-platform architecture: substantive technical
+  changes (new components, styling, layout, build tooling) belong upstream at
   [`book-scaffold-astro`](https://github.com/brandon-behring/book-scaffold-astro).
   Content changes go through the Issues channel for triage and incorporation.
 
@@ -41,6 +37,6 @@ pass on each book is where the corpus's quality comes from — propagating
 that through external PRs (even well-intentioned ones) dilutes the voice
 and creates a review burden that doesn't scale.
 
-The community-engagement surfaces (Issues, Discussions, Wiki) exist for
+The community-engagement surfaces (Issues, Wiki) exist for
 readers who want to give feedback, ask questions, or contribute
 peripheral material without changing the core content.

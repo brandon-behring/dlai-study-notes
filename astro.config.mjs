@@ -1,11 +1,12 @@
 // @ts-check
 /**
- * astro.config.mjs — DLAI Study Notes corpus (tools-profile multi-book).
+ * astro.config.mjs — DLAI Study Notes corpus (course-notes style, multi-book).
  *
- * Consumer of @brandon_m_behring/book-scaffold-astro v4.8.0+. Adds:
+ * Consumer of @brandon_m_behring/book-scaffold-astro 4.26.x (package.json holds
+ * the range). Adds:
  *   - KaTeX integration (math rendering across all DLAI books)
- *   - Multi-book content routing (consumer-level extension; upstream to
- *     scaffold v3.2 after pilot validates the pattern)
+ *   - Multi-book routing: the scaffold's book-aware navigation (v4.26.0, #80)
+ *     plus this repo's own per-book pages under src/pages/[book]/
  *
  * One Astro app serves the entire corpus at study-notes.brandon-behring.dev.
  * Books live at /<book-slug>/<chapter-slug>/.

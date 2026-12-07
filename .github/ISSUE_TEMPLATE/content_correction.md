@@ -6,7 +6,7 @@ labels: correction
 ---
 
 **Book and chapter**
-e.g. `knowledge-graphs-rag` / `ch01-fundamentals`
+e.g. `knowledge-graphs-rag` / `01-knowledge-graph-fundamentals`
 
 **Type of issue**
 - [ ] Typo / grammar
@@ -24,4 +24,4 @@ Quote the affected passage or describe the issue.
 What would the fix look like?
 
 **Page URL**
-e.g. https://study-notes.brandon-behring.dev/knowledge-graphs-rag/ch01-fundamentals/
+e.g. https://study-notes.brandon-behring.dev/knowledge-graphs-rag/01-knowledge-graph-fundamentals/
