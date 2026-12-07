@@ -4,7 +4,8 @@
 > applied learning-science literature, then audited against the book-scaffold-astro course-notes
 > apparatus. **Decision: enhance course-notes in place — no new profile.** This doc is the
 > authoring standard for the pilot guides; the `## Implementation mapping` section ties each rule
-> to a concrete scaffold component/route and a `guide_qa.yaml` check.
+> to a concrete scaffold component/route and a check. This repo has no `guide_qa.yaml`: the
+> checks that are automated run in `npm run validate`, and the rest are review criteria.
 
 Audience: motivated self-learners (some interview-prep oriented). Content: math/code-heavy ML/AI
 (KL divergence, reward modeling, RAG, knowledge graphs). Format: interactive web book —
@@ -91,9 +92,15 @@ that same guidance becomes redundant and even harmful (expertise reversal) — s
 assessment all target the same cognitive operations (Biggs' constructive alignment). Making
 objectives visible lets self-learners self-regulate and self-assess coverage.
 
-- **A3-1. Every chapter declares 3-6 measurable learning objectives using observable verbs
-  (Bloom's: "compute," "compare," "critique" — not "understand").** Render them as a checklist
-  at chapter top; let the reader tick them off.
+- **A3-1. Every chapter number declares 3–8 measurable learning objectives using observable
+  verbs (Bloom's: "compute," "compare," "critique" — not "understand").** A chapter split across
+  files (for example `02a` and `02b`) counts once, over its files together. Render them as a
+  checklist at chapter top; let the reader tick them off.
+  *Why 8, not 6:* each outcome keeps the ID it has in the book's source guide, so a question, a
+  flashcard and a cross-reference name the same outcome in both. The source guides carry up to
+  eight outcomes per chapter: 11 of the 18 chapter files here have 7 or 8. The earlier bound of
+  3–6 would have forced merging or renumbering them. The count is a house rule; the evidence
+  below is for measurable, aligned outcomes, not for a particular number.
   *Evidence: measurable, aligned outcomes drive deeper approaches (Biggs 1996; Anderson & Krathwohl 2001 revised Bloom's).*
 
 - **A3-2. Tag every practice/exam question with the objective ID it assesses, and the question's
@@ -221,12 +228,20 @@ disclosure (hide detail until needed) is the UX expression of this.
 
 ---
 
-## Implementation mapping (rule → scaffold mechanism → guide_qa check)
+## Implementation mapping (rule → scaffold mechanism → check)
 
-Maps each authoring rule to a book-scaffold-astro v4.25 mechanism and a checkable gate. "✅ ships
-today" = available now; "⏳ Phase 3" = enhancement-backlog contribution (guides launch without it).
+Maps each authoring rule to a book-scaffold-astro mechanism (audited at v4.25; the repo now
+installs 4.26.0) and a check. "✅ ships today" = available now; "⏳ Phase 3" =
+enhancement-backlog contribution (guides launch without it).
 
-| Rule | Scaffold mechanism (v4.25) | Status | `guide_qa.yaml` check |
+**What the last column is.** It states the check each rule calls for. It is not a list of
+automated gates, and no `guide_qa.yaml` exists in this repo. Automated today, in
+`npm run validate`: the scaffold's schema validation (`book-scaffold validate --preset
+course-notes`), `lint:mcq` (the mechanical rules of [`MCQ-GUIDELINES.md`](MCQ-GUIDELINES.md)),
+`lint:components` (colour tokens) and `lint:notice` (attribution). Every other entry in the
+column is a review criterion until a lint enforces it.
+
+| Rule | Scaffold mechanism | Status | Check called for |
 |---|---|---|---|
 | R1 pre-reading diagnostic | `<Diagnostic>` (collapsible DIKTA) | ✅ ships today | ≥1 Diagnostic per chapter |
 | R2 end-of-section recall | `<Rationale>` / inline collapsed Q | ✅ ships today | ≥2 recall prompts per chapter |
@@ -236,7 +251,7 @@ today" = available now; "⏳ Phase 3" = enhancement-backlog contribution (guides
 | W2-2 self-explanation prompt | prose prompt inside `<WorkedExample>` | ✅ ships today | each WorkedExample has a "why" prompt |
 | W2-3 toggleable guidance | guidance levels in `<FadedExample>` | ⏳ Phase 3 | — |
 | W2-4 contrasting correct/wrong | side-by-side `<WorkedExample>` + `<Pitfall>` | ✅ ships today | error-prone concepts have a contrast |
-| A3-1 measurable objectives | `learning_outcomes` frontmatter (verb/id/text) | ✅ ships today | 3–6 LOs/chapter, observable verbs |
+| A3-1 measurable objectives | `learning_outcomes` frontmatter (verb/id/text) | ✅ ships today | 3–8 LOs per chapter number (a split chapter counts once), observable verbs |
 | A3-2 objective-tagged questions | question `objective_id` + `<ObjectiveMap>` | ✅ ships today | every question has objective_id; verb match |
 | A3-3 Bloom mix ~40/30/30 | question `bloom_level` | ✅ tag today (report ⏳) | distribution within tolerance |
 | A3-4 ≥2–3 items/objective | question bank | ✅ ships today | per-objective item count ≥2 |

@@ -4,14 +4,13 @@
 # off Workers Builds 2026-06-24 (deploy standardization — deploy-workflows#4).
 # Worker renamed dlai-study-notes → brandon-behring-study-notes (uniform naming).
 #
-#   Build command:  npm run build
-#   Deploy command: npx wrangler deploy   (Workers Builds default)
-#   Node version:   22 (auto-detected; Astro 6 requires >=22.12.0)
+#   The reusable runs: npm ci → npm run validate → npm run build → wrangler deploy
+#   (cloudflare/wrangler-action), on Node 22 (Astro 6 requires >=22.12.0).
 #
 # Root-domain consumer (Astro base = '/'), so NO public/_redirects rewrite is
 # needed (unlike guides-ai-engineering, which builds at base=/ai-engineering/).
-# Figures: build:figures skips gracefully when LaTeX is absent (the node-only
-# Workers Builds container) and serves the committed public/figures/ SVGs.
+# Figures: build:figures skips gracefully when LaTeX is absent (the GitHub
+# Actions runner installs none) and serves the committed public/figures/ SVGs.
 
 name = "brandon-behring-study-notes"
 compatibility_date = "2026-06-03"

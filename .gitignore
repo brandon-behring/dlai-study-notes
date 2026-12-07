@@ -7,8 +7,8 @@ src/data/labels.json
 src/data/references.json
 public/notebooks/**/*.html
 # NOTE: public/figures/**/*.svg are COMMITTED (not ignored) — build-figures needs
-# pdflatex/dvisvgm which the Cloudflare build env lacks, so the built SVGs ship in
-# the repo. (Phase-2 deploy: make build:figures gracefully skip when LaTeX is absent.)
+# pdflatex and pdftocairo, which the GitHub Actions build and deploy runners lack,
+# so the built SVGs ship in the repo; build:figures skips when the tools are absent.
 
 # Anki output
 dist/anki/

@@ -217,8 +217,8 @@ async function main() {
     if (await isStale({ ...fig, outPath }, args.force)) work.push({ ...fig, outPath });
   }
 
-  // Deploy-safe skip: the Cloudflare Workers Builds container is node-only (no
-  // apt/LaTeX). If anything would need compiling but the toolchain is absent,
+  // Deploy-safe skip: the GitHub Actions build and deploy runners are node-only
+  // (no LaTeX installed). If anything would need compiling but the toolchain is absent,
   // warn and fall back to the committed public/figures/ SVGs rather than fail
   // the whole site build. Local dev (with texlive) still rebuilds normally.
   if (work.length > 0) {

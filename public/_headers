@@ -9,8 +9,10 @@
 #                                   — the edge-injected cookieless Web Analytics beacon
 #   style-src 'unsafe-inline'     — KaTeX + Astro scoped/inline styles
 #   img/font 'self' data:         — KaTeX + inlined SVG figures
-# VERIFY on the C1 preview Worker (theme toggle, Pagefind search, analytics beacon)
-# before the public merge — _headers is not applied by local `astro preview`.
+# _headers is not applied by local `astro preview`. Check a change against the
+# deployed site: `curl -I https://study-notes.brandon-behring.dev/`. These headers
+# are served in production (checked 2026-12-07). No analytics beacon is injected
+# yet; its allowance stays unused until Cloudflare Web Analytics is switched on.
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff

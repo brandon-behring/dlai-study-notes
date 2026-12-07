@@ -2,8 +2,10 @@
 
 Friction found building this corpus on `@brandon_m_behring/book-scaffold-astro`.
 File issues against `brandon-behring/book-scaffold-astro` with label
-`consumer:dlai-study-notes` (+ `tracked`); PR the high-value ones. Pin the version
-(`npm view @brandon_m_behring/book-scaffold-astro version` → 4.25.0).
+`consumer:dlai-study-notes` (+ `tracked`); PR the high-value ones. State the installed
+version when filing (`npm ls @brandon_m_behring/book-scaffold-astro` → 4.26.0 on 2026-12-07;
+`package.json` holds the range at `~4.26.0`, because 4.30.0 and 4.31.0 fail `validate` on
+this corpus, book-scaffold-astro#230).
 
 Convention per recipe 12: Problem / Evidence / Suggested fix / Acceptance criteria.
 

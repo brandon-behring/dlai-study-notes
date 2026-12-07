@@ -4,7 +4,8 @@
  * Coverage is chosen so the harness is a trustworthy POST-FIX oracle, not just a
  * RED-baseline detector. Per book we include rich content (overflow) AND the
  * prev/next EDGES (first chapter → no prev; last chapter → next must stay in-book,
- * the cross-book boundary where the scaffold's global getNeighbors bleeds today).
+ * the cross-book boundary where the scaffold's global getNeighbors bled before
+ * v4.26.0 scoped prev/next to the current book, #80).
  */
 export type PageKind = 'home' | 'chapter' | 'apparatus';
 
@@ -54,7 +55,7 @@ const RAW: Omit<AuditedPage, 'slug' | 'book'>[] = [
   {
     url: '/knowledge-graphs-rag/07-chatting-with-the-graph/',
     kind: 'chapter', edge: 'last',
-    note: 'LAST chapter of the largest book — the cross-book boundary where prev/next bleeds today',
+    note: 'LAST chapter of the largest book — the cross-book boundary where prev/next bled before scaffold v4.26.0',
   },
 
   // finetuning-rl-intro

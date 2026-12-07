@@ -14,6 +14,7 @@ on:
       - 'tooling/**'
       - 'figures/**'
       - 'public/**'
+      - 'tests/**'
       - 'citations.bib'
       - 'NOTICE.md'
       - 'astro.config.mjs'
@@ -24,10 +25,15 @@ on:
     paths:
       - 'src/**'
       - 'tooling/**'
+      - 'figures/**'
+      - 'public/**'
+      - 'tests/**'
+      - 'citations.bib'
       - 'NOTICE.md'
       - 'astro.config.mjs'
       - 'package.json'
       - 'package-lock.json'
+      - '.github/workflows/astro-build.yml'
 
 jobs:
   build:

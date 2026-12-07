@@ -6,7 +6,7 @@ labels: clarification
 ---
 
 **Book and chapter**
-e.g. `knowledge-graphs-rag` / `ch03-preparing-text-for-rag`
+e.g. `knowledge-graphs-rag` / `03-preparing-text-for-rag`
 
 **Confusing passage**
 Quote or link to the passage that wasn't clear.
