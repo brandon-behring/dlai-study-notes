@@ -23,7 +23,7 @@
     "lint:notice": "node tooling/lint-notice/cli.mjs",
     "test:tooling": "node --test tooling/lint-notice/lint-notice.test.mjs",
     "dev": "astro dev",
-    "build": "astro build && pagefind --site dist",
+    "build": "astro build && pagefind --site dist --glob \"**/index.html\"",
     "preview": "astro preview",
     "pretest:responsive": "npm run build",
     "test:responsive": "playwright test",
